@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hydrant-qrcode"
+version = "1.0.0"
+description = "消火栓资产二维码批量生成"
+license = "MIT"
+authors = [{ name = "Ntzy123"}]
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "qrcode[pil]>=7.4.2",
+]
+
+[project.optional-dependencies]
+build = ["pyinstaller"]
+test = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+]
+
+[project.scripts]
+hydrant-qrcode = "hydrant_qrcode.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --tb=short"
+norecursedirs = [
+    ".venv",
+    "venv",
+    "dist",
+    "build",
+]
